@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUBIN RA – Product Owner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --text: #f0f0f5;
+            --text-secondary: #a0a0c0;
+            --accent: #ff5e1e;
+            --accent-glow: rgba(255,94,30,0.25);
+            --border: #2a2a38;
+            --radius: 16px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.75;
+            padding: 3rem 1.5rem;
+            background-image: 
+                radial-gradient(circle at 10% 90%, var(--accent-glow) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, var(--accent-glow) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 920px; 
+            margin: auto; 
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4),
+                        0 0 0 1px rgba(255,94,30,0.08);
+            position: relative;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+        header { 
+            text-align: center; 
+            padding: 3.5rem 2rem 2.5rem;
+            background: linear-gradient(135deg, rgba(255,94,30,0.06) 0%, transparent 70%);
+        }
+        h1 { 
+            font-size: 3rem; 
+            font-weight: 800; 
+            margin-bottom: .4rem; 
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        h2 { 
+            font-size: 1.15rem; 
+            color: var(--text-secondary); 
+            font-weight: 500;
+            margin-bottom: .8rem;
+            letter-spacing: 0.8px;
+        }
+        .contact { 
+            font-size: 1rem; 
+            color: var(--accent); 
+            font-weight: 600;
+        }
+        .section { 
+            padding: 2.2rem 2.5rem; 
+            border-top: 1px solid var(--border);
+        }
+        .section-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.1rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 50%;
+            transform: translateY(-50%);
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+        p, li { font-size: 1.02rem; margin-bottom: .9rem; }
+        ul { list-style: none; }
+        li { 
+            position: relative; 
+            padding-left: 1.6rem; 
+            margin-bottom: 1rem;
+            transition: all 0.2s ease;
+        }
+        li:hover { transform: translateX(4px); }
+        li::before {
+            content: '▹';
+            position: absolute; left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .highlight { color: var(--accent); font-weight: 700; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            background: rgba(255,94,30,0.05);
+            border-radius: 12px;
+            border: 1px dashed rgba(255,94,30,0.2);
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: .85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .cta {
+            background: linear-gradient(135deg, rgba(255,94,30,0.12), rgba(255,94,30,0.04));
+            padding: 2.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .button {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: .9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255,94,30,0.4);
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,94,30,0.5);
+        }
+        .button-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        .ps { font-style: italic; margin-top: 2rem; font-size: 1.1rem; }
+        .vice {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.3rem; }
+            .stats { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>RUBIN RA</h1>
+            <h2>Product Owner</h2>
+            <p class="contact">rubin@labellemusique.co | Buenos Aires </p>
+        </header>
+
+        <div class="section">
+            <h3 class="section-title">12 Years Doing Your Job Before It Was Posted</h3>
+            <ul>
+                <li><strong>Core Goals:</strong> Launching <span class="highlight">THE RUBIN FUND</span> Q1 2026 — $100M AUM by 2035</li>
+                <li><strong>Hypothesis Machine:</strong> 0 → 1M YouTube subs in 24 months<br><span style="font-size:0.9rem;color:#ff9;">“In one month we got 20,000 subs… we started uploading 2-3 songs a day.” — VICE 2016</span></li>
+                <li><strong>Market Audits:</strong> Monthly deep-dive: Spotify, YouTube, TikTok, IG/FB</li>
+                <li><strong>CustDev:</strong> 220+ depth interviews with artists & listeners since 2015</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Roadmap & Prioritization = My DNA</h3>
+            <ul>
+                <li>90-day sprints: Gather → Pre-promo → Release → Promo → Syncs</li>
+                <li>ICE + RICE → OKR lock-in → +18% QoQ streams</li>
+                <li>42 A/B tests in 2024 (thumbnails, timing, geo-targeting)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Metrics Are My Native Tongue</h3>
+            <div class="stats">
+                <div class="stat"><div class="stat-value">324%</div><div class="stat-label">ROMI</div></div>
+                <div class="stat"><div class="stat-value">1B+</div><div class="stat-label">Streams</div></div>
+                <div class="stat"><div class="stat-value">2M+</div><div class="stat-label">Audience</div></div>
+                <div class="stat"><div class="stat-value">4</div><div class="stat-label">Labels Built</div></div>
+            </div>
+            <p>Unit Econ • Cohorts • LTV/CAC — live dashboards in Amplitude & Google Sheets</p>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Distributed Teams = Home</h3>
+            <ul>
+                <li>4 labels × 240 countries × 21 platforms</li>
+                <li>Scrum: 2-week sprints, 15-min daily huddles, Miro retros</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">C-Level Pitch & Close</h3>
+            <p>Closed direct deals: Believe Digital, Create Music Group, Cafe Del Mar, Apple (Kygo: Stole the Show)</p>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">English: Fluent B2+</h3>
+			<ul>
+            <li>I negotiate with Warner Music Group, Sony Music Entertainment, Universal Music Group, Create Music Group, PLAYY, INFAMOUS PR, and others</li>
+            <li>I write technical specifications and presentations in English</li>
+		</ul>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Nice-to-Have? I Brought Them All</h3>
+            
+             <p>Keynote: “From Bedroom to Billboard”</p>
+        </div>
+
+        <div class="cta">
+            <h3 class="section-title" style="color:#fff; padding-left:0; margin-bottom:1.5rem;">First 30 Days — Guaranteed</h3>
+            <p>Day 1-7: Full audit + 10 player interviews<br>
+               Day 8-14: 2026 roadmap + 3 live A/B tests<br>
+               Day 15-30: “Product Health” dashboard +12% ARPU lift</p>
+
+            <a href="mailto:rubin@labellemusique.co?subject=Welcome%20Aboard" class="button">HIRE ME → rubin@labellemusique.co</a>
+
+            <p>One-click bonuses:</p>
+            <a href="https://illillillilrlillil.wixsite.com/lllrubinlll/rubinfund" target="_blank" class="button button-outline">The Rubin Fund (unit econ + roadmap)</a>
+            <a href="https://www.vice.com/en/article/youtube-channels-ukf-suicidesheep-bellemusique-proximity-cloudkid-interview/" target="_blank" class="button button-outline">My 2016 VICE Feature</a>
+
+
+            <p class="ps">P.S. I don’t just own products.<br>
+            I turn hobbies into 1 billion streams.<br>
+            With you we’ll spin 1 billion reels. Deal?</p>
+        </div>
+
+    </div>
+</body>
+</html>
